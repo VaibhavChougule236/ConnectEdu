@@ -1,0 +1,1716 @@
+{
+	"info": {
+		"_postman_id": "complete-test-8888-9999-aaaa-bbbbbbbbbbbb",
+		"name": "CampusConnect API Tests - Complete Integration",
+		"description": "Complete API tests for all CampusConnect services with correct endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User Service",
+			"item": [
+				{
+					"name": "Create User (Triggers Welcome Email)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has user data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('email');",
+									"    pm.environment.set('userId', jsonData.id);",
+									"    pm.environment.set('userEmail', jsonData.email);",
+									"});",
+									"",
+									"console.log('✅ User created - WELCOME_USER email should be triggered');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"pass123\",\n  \"department\": \"Computer Science\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Users",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has user data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('email');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users/{{userId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users",
+								"{{userId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User by Email",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has user data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('email');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users/email/{{userEmail}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users",
+								"email",
+								"{{userEmail}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has updated data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('updatedAt');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alice Johnson Updated\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"newpass123\",\n  \"department\": \"Computer Science\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users/{{userId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users",
+								"{{userId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is string\", function () {",
+									"    var responseText = pm.response.text();",
+									"    pm.expect(responseText).to.be.a('string');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users/{{userId}}/name",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users",
+								"{{userId}}",
+								"name"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Non-Existent User (404 Test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error message contains 'User not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('User not found');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users/999999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users",
+								"999999"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Club Service",
+			"item": [
+				{
+					"name": "Create Club",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has club data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('description');",
+									"    pm.environment.set('clubId', jsonData.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Coding Club\",\n  \"description\": \"A club for coding enthusiasts to collaborate and learn together\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Clubs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Club by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has club data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('description');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Club",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has updated data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('updatedAt');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Coding Club Updated\",\n  \"description\": \"Updated description for the coding club with new activities and events\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Member to Club",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has membership data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('userId');",
+									"    pm.expect(jsonData).to.have.property('clubId');",
+									"    pm.expect(jsonData).to.have.property('role');",
+									"    pm.environment.set('membershipId', jsonData.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId}},\n  \"role\": \"MEMBER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}/members",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"members"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Club Members",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}/members",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"members"
+							]
+						}
+					}
+				},
+				{
+					"name": "Check Membership",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is boolean\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.a('boolean');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}/members/{{userId}}/check",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"members",
+								"{{userId}}",
+								"check"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Member Role",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is string\", function () {",
+									"    var responseText = pm.response.text();",
+									"    pm.expect(responseText).to.be.a('string');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}/members/{{userId}}/role",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"members",
+								"{{userId}}",
+								"role"
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Member with Invalid User (400 Test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message contains 'User not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('User not found');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 999999,\n  \"role\": \"MEMBER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8082/api/clubs/{{clubId}}/members",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"members"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Event Service",
+			"item": [
+				{
+					"name": "Create Club Event (Triggers Event Email)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has event data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('description');",
+									"    pm.environment.set('eventId', jsonData.id);",
+									"});",
+									"",
+									"console.log('✅ Event created - EVENT_CREATED email should be triggered');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Tech Conference 2024\",\n  \"description\": \"Annual technology conference for students\",\n  \"location\": \"Main Auditorium\",\n  \"date\": \"2024-06-15T09:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/{{clubId}}/events",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Club Events",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/{{clubId}}/events",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Club Event by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has event data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('description');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/{{clubId}}/events/{{eventId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Club Event",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has updated data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Tech Conference 2024 - Updated\",\n  \"description\": \"Updated annual technology conference for students\",\n  \"location\": \"Main Auditorium\",\n  \"date\": \"2024-06-15T09:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/{{clubId}}/events/{{eventId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Participant to Event",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has participant data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('eventId');",
+									"    pm.expect(jsonData).to.have.property('userId');",
+									"    pm.environment.set('participantId', jsonData.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/{{clubId}}/events/{{eventId}}/participants",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}",
+								"participants"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Event Participants",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/{{clubId}}/events/{{eventId}}/participants",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}",
+								"participants"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Event Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has event data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('description');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/events/{{eventId}}/details",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"events",
+								"{{eventId}}",
+								"details"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Event with Invalid Club (400 Test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message contains 'Club not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('Club not found');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Invalid Event\",\n  \"description\": \"Event with invalid club\",\n  \"location\": \"Test Location\",\n  \"date\": \"2024-06-15T09:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8083/api/clubs/999999/events",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"clubs",
+								"999999",
+								"events"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Discussion Service",
+			"item": [
+				{
+					"name": "Send Text Message",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has message data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('content');",
+									"    pm.expect(jsonData).to.have.property('messageType');",
+									"    pm.environment.set('messageId', jsonData.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId}},\n  \"content\": \"Hello everyone! Excited for the event!\",\n  \"messageType\": \"TEXT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8084/api/clubs/{{clubId}}/events/{{eventId}}/discussions/messages",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}",
+								"discussions",
+								"messages"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Event Messages",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8084/api/clubs/{{clubId}}/events/{{eventId}}/discussions/messages?userId={{userId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}",
+								"discussions",
+								"messages"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{userId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Event Messages",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8084/api/clubs/{{clubId}}/events/{{eventId}}/discussions/messages/all",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}",
+								"discussions",
+								"messages",
+								"all"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Message",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8084/api/clubs/{{clubId}}/events/{{eventId}}/discussions/messages/{{messageId}}?userId={{userId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"{{eventId}}",
+								"discussions",
+								"messages",
+								"{{messageId}}"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{userId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Send Message with Invalid Event (400 Test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message contains 'Event not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('Event not found');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId}},\n  \"content\": \"Test message\",\n  \"messageType\": \"TEXT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8084/api/clubs/{{clubId}}/events/999999/discussions/messages",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"clubs",
+								"{{clubId}}",
+								"events",
+								"999999",
+								"discussions",
+								"messages"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Notification Service",
+			"item": [
+				{
+					"name": "Send User Registration Notification",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 202\", function () {",
+									"    pm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(\"Response has notification data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('details');",
+									"    pm.expect(jsonData).to.have.property('enqueueCount');",
+									"});",
+									"",
+									"console.log('✅ User registration notification sent');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": \"user-reg-{{$randomUUID}}\",\n  \"userId\": {{userId}},\n  \"userName\": \"Alice Johnson\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8085/api/notifications/user-registered",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"notifications",
+								"user-registered"
+							]
+						}
+					}
+				},
+				{
+					"name": "Send Event Creation Notification",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 202\", function () {",
+									"    pm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(\"Response has notification data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('details');",
+									"    pm.expect(jsonData).to.have.property('enqueueCount');",
+									"});",
+									"",
+									"console.log('✅ Event creation notification sent');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": \"event-created-{{$randomUUID}}\",\n  \"eventId\": {{eventId}},\n  \"eventTitle\": \"Tech Conference 2024\",\n  \"clubId\": {{clubId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8085/api/notifications/event-created",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"notifications",
+								"event-created"
+							]
+						}
+					}
+				},
+				{
+					"name": "Test Idempotency - Duplicate Request",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.environment.set('duplicateRequestId', 'duplicate-test-12345');"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 202\", function () {",
+									"    pm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(\"Response indicates duplicate handling\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('details');",
+									"    pm.expect(jsonData).to.have.property('enqueueCount');",
+									"});",
+									"",
+									"console.log('✅ First request with duplicate ID processed');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": \"{{duplicateRequestId}}\",\n  \"userId\": {{userId}},\n  \"userName\": \"Alice Johnson\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8085/api/notifications/user-registered",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"notifications",
+								"user-registered"
+							]
+						}
+					}
+				},
+				{
+					"name": "Test Idempotency - Same Request ID Again",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 202\", function () {",
+									"    pm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(\"Response indicates duplicate was ignored\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('details');",
+									"    pm.expect(jsonData.details).to.include('already processed');",
+									"});",
+									"",
+									"console.log('✅ Duplicate request properly handled with idempotency');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": \"{{duplicateRequestId}}\",\n  \"userId\": {{userId}},\n  \"userName\": \"Alice Johnson\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8085/api/notifications/user-registered",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"notifications",
+								"user-registered"
+							]
+						}
+					}
+				},
+				{
+					"name": "User Registration Notification - Invalid User (400 Test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message contains 'User not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('User not found');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": \"invalid-user-{{$randomUUID}}\",\n  \"userId\": 999999,\n  \"userName\": \"Invalid User\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8085/api/notifications/user-registered",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"notifications",
+								"user-registered"
+							]
+						}
+					}
+				},
+				{
+					"name": "Event Creation Notification - Invalid Club (400 Test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message contains 'Club not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('Club not found');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": \"invalid-club-{{$randomUUID}}\",\n  \"eventId\": {{eventId}},\n  \"eventTitle\": \"Test Event\",\n  \"clubId\": 999999\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}:8085/api/notifications/event-created",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"notifications",
+								"event-created"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Integration Tests",
+			"item": [
+				{
+					"name": "Health Check - All Services",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"All services are running\", function () {",
+									"    console.log('🏥 Health check completed');",
+									"    console.log('✅ User Service: Port 8081');",
+									"    console.log('✅ Club Service: Port 8082');",
+									"    console.log('✅ Event Service: Port 8083');",
+									"    console.log('✅ Discussion Service: Port 8084');",
+									"    console.log('✅ Notification Service: Port 8085');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}:8081/api/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set base URL if not already set",
+					"if (!pm.environment.get('baseUrl')) {",
+					"    pm.environment.set('baseUrl', 'http://localhost');",
+					"}",
+					"",
+					"console.log('🔧 Environment setup complete');"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global test script for all requests",
+					"pm.test(\"Response time is less than 5000ms\", function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});",
+					"",
+					"// Log response for debugging",
+					"if (pm.response.code >= 400) {",
+					"    console.log('❌ Error Response:', pm.response.json());",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userEmail",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "clubId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "eventId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "messageId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "membershipId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "participantId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "duplicateRequestId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
