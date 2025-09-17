@@ -1,4 +1,4 @@
-package com.campusconnect.notificationservice.service;
+ package com.campusconnect.notificationservice.service;
 
 import com.campusconnect.notificationservice.entity.NotificationLog;
 import com.campusconnect.notificationservice.repository.NotificationLogRepository;

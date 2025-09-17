@@ -41,8 +41,10 @@ public class Event {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
     
-    @Column(name = "certificates_generated")
-    private boolean certificatesGenerated = false;
+    
+    @Column(nullable = false)
+    private Boolean certificatesGenerated = false;
+
     
     @Column(nullable = false)
     private boolean completed = false;

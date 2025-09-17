@@ -168,7 +168,7 @@ public class EventService {
 
         event.setCompleted(true);
         eventRepository.save(event);
-        if (event.isCertificatesGenerated()) {
+        if (event.getCertificatesGenerated()) {
             throw new RuntimeException("Certificates already generated for this event");
         }
 
