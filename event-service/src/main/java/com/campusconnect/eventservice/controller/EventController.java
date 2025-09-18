@@ -101,4 +101,10 @@ public class EventController {
         EventResponseDto event = eventService.getEventById(eventId);
         return ResponseEntity.ok(event);
     }
+    
+    @PostMapping("/events/{eventId}/complete")
+	public ResponseEntity<Void> completeEventAndSendCertificates(@PathVariable Long eventId) {
+		eventService.completeEventAndSendCertificates(eventId);
+		return ResponseEntity.ok().build();
+	}
 }
