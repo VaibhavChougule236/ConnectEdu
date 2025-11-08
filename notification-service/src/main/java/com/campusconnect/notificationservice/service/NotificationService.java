@@ -352,7 +352,7 @@ public class NotificationService {
 
 			// Choose template logic
 			switch (templateCode) {
-			case "WELCOME":
+			case "WELCOME_USER":
 				subject = "Welcome to CampusConnect, " + variables.getOrDefault("name", "User") + "!";
 				body = "<h1>Hello " + variables.getOrDefault("name", "User") + "</h1>"
 						+ "<p>Welcome to CampusConnect 🎉</p>" + "<p>Your registered email is: "
