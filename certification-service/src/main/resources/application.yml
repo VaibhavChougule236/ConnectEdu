@@ -22,3 +22,39 @@ server:
 USER_SERVICE_URL: http://localhost:8081
 EVENT_SERVICE_URL: http://localhost:8083
 NOTIFICATION_SERVICE_URL: http://localhost:8085
+
+
+
+#spring:
+#  application:
+#    name: certificate-service
+#
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/campusconnect_certificatedb
+#    username: root
+#    password: Vbcd@123
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#    properties:
+#      hibernate:
+#        dialect: org.hibernate.dialect.MySQLDialect
+#
+#server:
+#  port: 8086
+#
+#USER_SERVICE_URL: http://localhost:8087/user
+#EVENT_SERVICE_URL: http://localhost:8087/event
+#NOTIFICATION_SERVICE_URL: http://localhost:8087/notification
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
