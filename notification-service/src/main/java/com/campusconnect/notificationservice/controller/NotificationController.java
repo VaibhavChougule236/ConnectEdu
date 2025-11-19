@@ -83,13 +83,24 @@ public class NotificationController {
 		return new ResponseEntity<>(response, HttpStatus.ACCEPTED);
 	}
 
+//	@PostMapping(value = "/event-participation", consumes = "application/json")
+//	public ResponseEntity<NotificationResponse> handleEventParticipation(@RequestBody EventParticipationDTO request) {
+//		log.info("📩 Received participation notification request: userId={}, eventId={}", request.getUserId(),
+//				request.getEventId());
+//		NotificationResponse response = notificationService.notifyEventParticipation(request);
+//		return ResponseEntity.ok(response);
+//	}
+	
 	@PostMapping(value = "/event-participation", consumes = "application/json")
 	public ResponseEntity<NotificationResponse> handleEventParticipation(@RequestBody EventParticipationDTO request) {
-		log.info("📩 Received participation notification request: userId={}, eventId={}", request.getUserId(),
-				request.getEventId());
-		NotificationResponse response = notificationService.notifyEventParticipation(request);
-		return ResponseEntity.ok(response);
+	    if (request == null || request.getUserId() == null || request.getEventId() == null) {
+	        return ResponseEntity.badRequest()
+	                .body(NotificationResponse.error("userId and eventId are required"));
+	    }
+	    log.info("📩 Received participation notification request: userId={}, eventId={}", request.getUserId(), request.getEventId());
+	    return ResponseEntity.ok(notificationService.notifyEventParticipation(request));
 	}
+
 
 	@PostMapping("/club-member-added")
 	public ResponseEntity<NotificationResponse> notifyClubMemberAdded(@RequestBody ClubMemberAddedRequest request) {

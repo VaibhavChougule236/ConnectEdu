@@ -56,7 +56,7 @@ public class ExcelExportService {
             // Fetch user details by userId
             UserDto user = null;
             try {
-                user = userClient.getUserById(p.getUserId());
+                user = userClient.getInternalUserById(p.getUserId());
             } catch (Exception e) {
                 // If user service fails, still generate row
                 System.err.println("Failed to fetch user details for ID " + p.getUserId() + ": " + e.getMessage());

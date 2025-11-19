@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import java.time.LocalDateTime;
 
 @Data
 public class EventRequestDto {
@@ -17,8 +16,9 @@ public class EventRequestDto {
 
     @NotNull(message = "Date is required")
     @Future(message = "Date must be in the future")
-    private LocalDateTime date;
+    private String date;
 
     @NotBlank(message = "Location is required")
     private String location;
+    
 }

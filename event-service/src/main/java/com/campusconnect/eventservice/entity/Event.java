@@ -27,6 +27,10 @@ public class Event {
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
+    
+    @Column(name = "banner_url")
+    private String bannerUrl;
+
 
     @Column(nullable = false)
     private LocalDateTime date;

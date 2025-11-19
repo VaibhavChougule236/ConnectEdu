@@ -1,54 +1,60 @@
+server:
+  port: 8087
+
 spring:
   application:
     name: api-gateway
 
   cloud:
     gateway:
+
+      # 🔍 Auto-detect Eureka services
       discovery:
         locator:
           enabled: true
-          lower-case-service-id: true  
+          lower-case-service-id: true
 
-      routes:
-        - id: user-service
-          uri: lb://USER-SERVICE
-          predicates:
-            - Path=/api/users/**
-        - id: club-service
-          uri: lb://CLUB-SERVICE
-          predicates:
-            - Path=/api/clubs/**
-        - id: event-service
-          uri: lb://EVENT-SERVICE
-          predicates:
-            - Path=/api/events/**
-        - id: discussion-service
-          uri: lb://DISCUSSION-SERVICE
-          predicates:
-            - Path=/discussions/**
-        - id: notification-service
-          uri: lb://NOTIFICATION-SERVICE
-          predicates:
-            - Path=/api/notifications/**
-        - id: certificate-service
-          uri: lb://CERTIFICATE-SERVICE
-          predicates:
-            - Path=/api/certificates/**
-
+      # 🌐 Global CORS
       globalcors:
         corsConfigurations:
           '[/**]':
             allowedOrigins: "*"
             allowedHeaders: "*"
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - OPTIONS
+            allowedMethods: "*"
 
-server:
-  port: 8087
+      # 🚦 Routes
+      routes:
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**, /auth/**, /api/internal/**
+
+        - id: club-service
+          uri: lb://club-service
+          predicates:
+            - Path=/api/clubs/**
+
+        - id: event-service
+          uri: lb://event-service
+          predicates:
+            - Path=/api/events/**
+
+        - id: discussion-service
+          uri: lb://discussion-service
+          predicates:
+            - Path=/discussions/**
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+
+        - id: certificate-service
+          uri: lb://certificate-service
+          predicates:
+            - Path=/api/certificates/**
+
 
 eureka:
   client:
@@ -59,3 +65,6 @@ eureka:
   instance:
     prefer-ip-address: true
 
+# JWT Secret for TokenFilter
+jwt:
+  secret: secretkey123456789

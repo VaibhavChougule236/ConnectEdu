@@ -49,7 +49,7 @@ public class ExcelExportController {
             Row row = sheet.createRow(rowIdx++);
 
             // fetch user details for each participant
-            UserDto user = userClient.getUserById(p.getUserId());
+            UserDto user = userClient.getInternalUserById(p.getUserId());
 
             row.createCell(0).setCellValue(p.getId());
             row.createCell(1).setCellValue(p.getUserId());
