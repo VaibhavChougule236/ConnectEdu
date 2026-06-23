@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  forward-headers-strategy: native
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/auth/**, /api/users/**, /oauth2/**, /login
+
+        - id: discussion-service-websocket
+          uri: lb:ws://discussion-service
+          predicates:
+            - Path=/ws/**
+
+        - id: upload-service
+          uri: lb://discussion-service
+          predicates:
+            - Path=/api/uploads/**
+
+
+        - id: discussion-service
+          uri: lb://discussion-service
+          predicates:
+            - Path=/api/clubs/{clubId}/events/{eventId}/discussions/**
+
+
+        - id: event-service
+          uri: lb://event-service
+          predicates:
+            - Path=/api/clubs/{clubId}/events/**, /api/events/upcoming, /api/events/my-registrations
+
+
+        - id: club-service
+          uri: lb://club-service
+          predicates:
+            - Path=/api/clubs/**
+
+
+        - id: certificate-service
+          uri: lb://certificate-service
+          predicates:
+            - Path=/api/certificate/**
+
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payment/**
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notification/**
